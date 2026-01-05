@@ -10,29 +10,62 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <!-- Google Fonts (HTTPS) -->
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Animate.css per effetti -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
     <!-- Custom CSS -->
     <link rel="stylesheet" href="./css/style.css">
     <style>
-        /* Landing Page Specific Styles */
+        /* Landing Page Specific Styles - MOBILE FIRST */
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F4CF67;
+            --ivory: #F5F5F0;
+            --font-heading: 'Cinzel', serif;
+            --font-body: 'Cormorant', serif;
+            --transition-slow: 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-medium: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
         body.landing-page {
             background-color: #0A0A0A;
             color: var(--ivory);
             overflow-x: hidden;
+            font-family: var(--font-body);
+            scroll-behavior: smooth;
         }
 
+        /* Header con animazione di uscita rapida - NO BACKGROUND */
         .landing-header {
             position: fixed;
             top: 0;
             left: 0;
             right: 0;
-            z-index: 100;
-            background: rgba(10, 10, 10, 0.95);
+            z-index: 1000;
             backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
-            padding: 1rem 2rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            padding: 1rem;
             display: flex;
             align-items: center;
             justify-content: center;
+            animation: slideDown 0.6s ease-out;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .landing-header.hidden {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
         }
 
         .landing-logo-section {
@@ -40,127 +73,291 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            flex: 1;
         }
 
         .landing-logo-image {
-            max-width: 300px;
-            width: auto;
+            max-width: 200px;
+            width: 100%;
             height: auto;
-            max-height: 80px;
             object-fit: contain;
+            transition: transform 0.3s ease;
         }
 
+        .landing-logo-image:hover {
+            transform: scale(1.05);
+        }
+
+        /* Hero Section - Mobile First */
         .landing-hero {
             position: relative;
             width: 100%;
-            height: calc(100vh - 80px);
-            margin-top: 80px;
+            min-height: 100vh;
+            margin: 0;
             overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
-        .landing-hero-image {
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .hero-background::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, 
+                rgba(10, 10, 10, 0.2) 0%,
+                rgba(10, 10, 10, 0.4) 30%,
+                rgba(10, 10, 10, 0.8) 70%,
+                rgba(10, 10, 10, 0.95) 100%);
+            z-index: 2;
+        }
+
+        .hero-background-image {
             width: 100%;
             height: 100%;
             object-fit: cover;
             object-position: center;
+            filter: brightness(0.7) contrast(1.1);
+            animation: slowZoom 25s infinite alternate ease-in-out;
         }
 
-        .landing-hero-content {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            z-index: 3;
-            width: 100%;
-            max-width: 1200px;
-            padding: 2rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 3rem;
+        @keyframes slowZoom {
+            0% {
+                transform: scale(1);
+            }
+            100% {
+                transform: scale(1.1);
+            }
         }
 
-       .landing-hero-overlay {
+        /* Particelle fluttuanti */
+        .floating-particles {
             position: absolute;
-            bottom: 0;
+            top: 0;
             left: 0;
-            right: 0;
-            background: linear-gradient(to top, rgba(10, 10, 10, 0.85) 0%, rgba(10, 10, 10, 0.6) 40%, rgba(10, 10, 10, 0.3) 70%, transparent 100%);
-            padding: 3rem 2rem 2rem;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
             z-index: 2;
         }
 
-        .landing-hero-text {
-            font-family: var(--font-heading);
-            font-size: 3rem;
-            font-weight: 600;
-            color: var(--gold);
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            margin: 0;
-            max-width: 800px;
-            text-align: center;
-            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9), 0 4px 16px rgba(0, 0, 0, 0.8), 0 0 30px rgba(0, 0, 0, 0.5);
-            position: relative;
-            z-index: 3;
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--gold);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 15s infinite linear;
         }
 
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+                opacity: 0.3;
+            }
+            50% {
+                transform: translateY(-20px) translateX(10px);
+                opacity: 0.1;
+            }
+        }
+
+        /* Contenuto Hero */
+        .landing-hero-content {
+            position: relative;
+            z-index: 3;
+            width: 90%;
+            max-width: 1200px;
+            padding: 2rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+            text-align: center;
+            padding-top: 80px; /* Spazio per header */
+        }
+
+        /* Titolo principale con animazione */
+        .landing-hero-text {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin: 0;
+            line-height: 1.2;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s 0.5s forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Sottotitolo con animazione a scaglioni */
+        .landing-subtitle {
+            font-family: var(--font-body);
+            font-size: 1.1rem;
+            color: rgba(245, 245, 240, 0.8);
+            max-width: 600px;
+            line-height: 1.6;
+            margin: 0;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s 0.8s forwards;
+        }
+
+        /* Storia del locale */
+        .story-section {
+            background: rgba(26, 26, 26, 0.4);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s 1.1s forwards;
+        }
+
+        .story-title {
+            font-family: var(--font-heading);
+            color: var(--gold);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .story-text {
+            font-family: var(--font-body);
+            color: rgba(245, 245, 240, 0.9);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .story-highlight {
+            color: var(--gold-light);
+            font-weight: 600;
+        }
+
+        /* Pulsanti principali */
         .landing-buttons-section {
             display: flex;
-            justify-content: center;
-            gap: 2rem;
-            flex-wrap: wrap;
-            position: relative;
-            z-index: 4;
+            flex-direction: column;
+            gap: 1rem;
             width: 100%;
+            max-width: 400px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s 1.4s forwards;
         }
 
         .landing-button {
+            position: relative;
             background: rgba(26, 26, 26, 0.8);
             border: 1px solid var(--gold);
-            border-radius: 15px;
+            border-radius: 12px;
             color: var(--ivory);
             font-family: var(--font-heading);
-            font-size: 1.1rem;
+            font-size: 0.95rem;
             font-weight: 500;
-            letter-spacing: 2px;
+            letter-spacing: 1px;
             text-transform: uppercase;
-            padding: 1.25rem 2.5rem;
+            padding: 1rem 1.5rem;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             text-decoration: none;
-            display: inline-block;
-            min-width: 200px;
-            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            overflow: hidden;
         }
 
-        .landing-button.no-border {
-            border: none;
+        .landing-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+
+        .landing-button:hover::before {
+            width: 300px;
+            height: 300px;
         }
 
         .landing-button:hover {
-            background: rgba(212, 175, 55, 0.1);
             border-color: var(--gold-light);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.25);
         }
 
-        .landing-button.no-border:hover {
-            border-color: transparent;
+        .landing-button i {
+            font-size: 1.1rem;
+            transition: transform 0.3s ease;
         }
 
+        .landing-button:hover i {
+            transform: translateX(3px);
+        }
+
+        /* Bottone speciale Explore */
         .landing-button.explore {
+            background: linear-gradient(135deg, 
+                rgba(212, 175, 55, 0.1), 
+                rgba(212, 175, 55, 0.05));
             border-width: 2px;
-            border-color: var(--gold);
+            font-weight: 600;
+            padding: 1.2rem 1.5rem;
         }
 
+        /* Bottone Storia */
+        .story-button {
+            background: transparent;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: var(--gold);
+            font-size: 0.85rem;
+            padding: 0.8rem 1.2rem;
+            margin-top: 1rem;
+            width: auto;
+        }
+
+        .story-button:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        /* Footer */
         .landing-footer {
-            background: #0A0A0A;
-            padding: 2rem;
+            background: rgba(10, 10, 10, 0.95);
+            padding: 1.5rem 1rem;
             text-align: center;
             border-top: 1px solid rgba(212, 175, 55, 0.1);
             position: relative;
@@ -169,79 +366,143 @@
 
         .landing-footer-text {
             font-family: var(--font-body);
-            font-size: 1rem;
-            color: rgba(245, 245, 240, 0.9);
+            font-size: 0.85rem;
+            color: rgba(245, 245, 240, 0.7);
             letter-spacing: 1px;
             margin: 0;
-            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.5;
         }
 
-        /* Mobile Styles */
-        @media (max-width: 767px) {
+        /* Animazioni scroll */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* DESKTOP - Media Queries */
+        @media (min-width: 768px) {
             .landing-header {
-                padding: 1rem 1.25rem;
+                padding: 1rem 2rem;
             }
 
             .landing-logo-image {
-                max-width: 200px;
-                max-height: 60px;
-            }
-
-            .landing-hero {
-                height: calc(100vh - 70px);
-                margin-top: 70px;
+                max-width: 300px;
             }
 
             .landing-hero-content {
-                gap: 2rem;
-                padding: 1.5rem;
+                padding: 3rem 2rem;
+                gap: 3rem;
+                padding-top: 100px;
             }
 
             .landing-hero-text {
-                font-size: 1.8rem;
-                letter-spacing: 2px;
+                font-size: 3.5rem;
+                letter-spacing: 3px;
+            }
+
+            .landing-subtitle {
+                font-size: 1.3rem;
+            }
+
+            .story-section {
+                padding: 2rem;
+                margin: 3rem 0;
+            }
+
+            .story-title {
+                font-size: 1.5rem;
+            }
+
+            .story-text {
+                font-size: 1.1rem;
             }
 
             .landing-buttons-section {
-                gap: 1rem;
-                flex-direction: column;
-                width: 100%;
+                flex-direction: row;
+                max-width: 600px;
+                gap: 2rem;
             }
 
             .landing-button {
-                width: 100%;
-                min-width: auto;
-                padding: 1rem 1.5rem;
                 font-size: 1rem;
+                padding: 1.2rem 2rem;
+                min-width: 200px;
+            }
+
+            .landing-button.explore {
+                padding: 1.4rem 2rem;
             }
 
             .landing-footer {
-                padding: 1.5rem 1rem;
+                padding: 2rem;
             }
 
             .landing-footer-text {
-                font-size: 0.9rem;
+                font-size: 1rem;
             }
         }
 
-        @media (min-width: 768px) and (max-width: 1023px) {
-            .landing-hero-content {
-                gap: 2.5rem;
-            }
-
+        @media (min-width: 1024px) {
             .landing-hero-text {
-                font-size: 2.5rem;
+                font-size: 4rem;
             }
 
-            .landing-buttons-section {
-                gap: 1.5rem;
+            .story-section {
+                max-width: 800px;
+                margin: 4rem auto;
+            }
+        }
+
+        /* Dark mode support */
+        @media (prefers-color-scheme: dark) {
+            .landing-hero-text {
+                text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+            }
+        }
+
+        /* Prefers reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            
+            .hero-background-image {
+                animation: none;
+            }
+            
+            .particle {
+                animation: none;
+                opacity: 0.1;
             }
         }
     </style>
 </head>
 <body class="landing-page">
-    <!-- Header -->
-    <header class="landing-header">
+    <!-- Header - Senza background nero -->
+    <header class="landing-header" id="mainHeader">
         <div class="landing-logo-section">
             <img src="./image/logoFull.svg" alt="Gran Caffè L'Aquila Logo" class="landing-logo-image">
         </div>
@@ -249,24 +510,252 @@
 
     <!-- Hero Section -->
     <section class="landing-hero">
-        <img src="./image/secondFloor.png" alt="Gran Caffè L'Aquila Restaurant Interior" class="landing-hero-image">
-        <div class="landing-hero-overlay"></div>
+        <!-- Background con animazione -->
+        <div class="hero-background">
+            <img src="./image/secondFloor.png" alt="Gran Caffè L'Aquila Restaurant Interior" class="hero-background-image">
+        </div>
+        
+        <!-- Particelle fluttuanti -->
+        <div class="floating-particles" id="particles"></div>
+        
+        <!-- Contenuto -->
         <div class="landing-hero-content">
             <h2 class="landing-hero-text">THE JOURNEY STARTS HERE</h2>
+            
+            <p class="landing-subtitle">
+                Discover the authentic taste of Italy through our curated wine selection and traditional Italian hospitality
+            </p>
+            
+            <!-- Sezione Storia -->
+            <div class="story-section animate-on-scroll">
+                <h3 class="story-title">
+                    <i class="fas fa-history"></i>
+                    A Story of Resilience
+                </h3>
+                <p class="story-text">
+                    From the historic <span class="story-highlight">Piazza Duomo in L'Aquila, Italy</span> to the heart of Philadelphia, 
+                    our journey is one of passion and perseverance. 
+                    <span class="story-highlight">Awarded Italy's Cafe of the Year in 2007</span>, tragically damaged in the 2009 earthquake, 
+                    and now reborn in America with the same authentic spirit.
+                </p>
+                <p class="story-text">
+                    Every element, from the espresso machine to the marble counters, was 
+                    <span class="story-highlight">designed and built in Italy</span>, shipped across the ocean, 
+                    and assembled with the care that only true craftsmanship deserves.
+                </p>
+                <a href="./OurStory.html" class="landing-button story-button">
+                    Discover Our Full Story
+                    <i class="fas fa-book-open"></i>
+                </a>
+            </div>
+            
+            <!-- Bottoni principali -->
             <div class="landing-buttons-section">
-                <a href="./WineByTheGlass.html" class="landing-button no-border">Wine by the glass</a>
-                <a href="./wine-map.html" class="landing-button explore">EXPLORE BY<br>REGION</a>
+                <a href="./WineByTheGlass.html" class="landing-button">
+                    <i class="fas fa-wine-glass-alt"></i>
+                    Wine by the glass
+                </a>
+                <a href="./wine-map.html" class="landing-button explore">
+                    <i class="fas fa-map-marked-alt"></i>
+                    EXPLORE BY REGION
+                </a>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
     <footer class="landing-footer">
-        <p class="landing-footer-text">DISCOVER THE FULL WINE LIST SELECTING THE REGION AND THE STYLE</p>
+        <p class="landing-footer-text">
+            DISCOVER THE FULL WINE LIST SELECTING THE REGION AND THE STYLE<br>
+            <span style="font-size: 0.8rem; color: rgba(245, 245, 240, 0.5); margin-top: 0.5rem; display: block;">
+                Experience the renaissance of authentic Italian culture in Philadelphia
+            </span>
+        </p>
     </footer>
 
     <!-- Scripts -->
     <script src="./js/main.js"></script>
+    <script>
+        // Timer per nascondere header dopo 3 secondi - UNA VOLTA SOLA
+        let hideHeaderTimer;
+        let headerHidden = false;
+        let headerHiddenPermanently = false;
+
+        // Inizializza particelle fluttuanti
+        function initParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = window.innerWidth < 768 ? 20 : 40;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                // Posizione casuale
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                // Ritardo animazione casuale
+                particle.style.animationDelay = `${Math.random() * 15}s`;
+                
+                // Dimensione casuale
+                const size = 1 + Math.random() * 3;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Opacità casuale
+                particle.style.opacity = 0.2 + Math.random() * 0.3;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // Nascondi header dopo 3 secondi - UNA VOLTA SOLA
+        function hideHeaderPermanently() {
+            if (headerHiddenPermanently) return;
+            
+            const header = document.getElementById('mainHeader');
+            
+            if (!header) return;
+            
+            header.classList.add('hidden');
+            headerHidden = true;
+            headerHiddenPermanently = true;
+            
+            // Avvia auto-scroll dopo che l'header è nascosto
+            setTimeout(() => {
+                startAutoScroll();
+            }, 300);
+        }
+        
+        // Auto-scroll della pagina
+        function startAutoScroll() {
+            const scrollStep = 2; // Pixel per step
+            const scrollDelay = 20; // ms tra gli step
+            let currentPos = window.pageYOffset;
+            const targetPos = currentPos + 300; // Scendi di 300px
+            
+            function scrollStepByStep() {
+                if (currentPos < targetPos) {
+                    currentPos += scrollStep;
+                    window.scrollTo(0, currentPos);
+                    
+                    if (currentPos < targetPos) {
+                        setTimeout(scrollStepByStep, scrollDelay);
+                    }
+                }
+            }
+            
+            scrollStepByStep();
+        }
+        
+        // Avvia timer per nascondere header (3 secondi, una volta sola)
+        function startHideHeaderTimer() {
+            if (headerHiddenPermanently) return;
+            
+            clearTimeout(hideHeaderTimer);
+            hideHeaderTimer = setTimeout(() => {
+                hideHeaderPermanently();
+            }, 3000); // 3 secondi
+        }
+        
+        // Animazione on scroll
+        function initScrollAnimation() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+            
+            document.querySelectorAll('.animate-on-scroll').forEach(element => {
+                observer.observe(element);
+            });
+        }
+        
+        // Effetto parallax per lo sfondo
+        function initParallax() {
+            const background = document.querySelector('.hero-background-image');
+            
+            if (!background || window.innerWidth < 768) return;
+            
+            window.addEventListener('scroll', () => {
+                const scrolled = window.pageYOffset;
+                const rate = scrolled * -0.5;
+                background.style.transform = `translateY(${rate}px) scale(${1 + Math.abs(rate * 0.0001)})`;
+            });
+        }
+        
+        // Pulsante con effetto ripple
+        function initRippleButtons() {
+            const buttons = document.querySelectorAll('.landing-button');
+            
+            buttons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    const x = e.clientX - e.target.getBoundingClientRect().left;
+                    const y = e.clientY - e.target.getBoundingClientRect().top;
+                    
+                    const ripple = document.createElement('span');
+                    ripple.style.left = `${x}px`;
+                    ripple.style.top = `${y}px`;
+                    ripple.classList.add('ripple-effect');
+                    
+                    this.appendChild(ripple);
+                    
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 600);
+                });
+            });
+        }
+        
+        // Inizializza tutto quando il DOM è pronto
+        document.addEventListener('DOMContentLoaded', () => {
+            initParticles();
+            initScrollAnimation();
+            initParallax();
+            initRippleButtons();
+            
+            // Avvia timer per nascondere header (3 secondi, una volta sola)
+            startHideHeaderTimer();
+            
+            // Aggiungi stile per l'effetto ripple
+            const style = document.createElement('style');
+            style.textContent = `
+                .ripple-effect {
+                    position: absolute;
+                    border-radius: 50%;
+                    background: rgba(212, 175, 55, 0.4);
+                    transform: scale(0);
+                    animation: ripple 0.6s linear;
+                    pointer-events: none;
+                }
+                
+                @keyframes ripple {
+                    to {
+                        transform: scale(4);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+        
+        // Gestione resize finestra
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                const particlesContainer = document.getElementById('particles');
+                if (particlesContainer.children.length > 0) {
+                    particlesContainer.innerHTML = '';
+                    initParticles();
+                }
+            }, 250);
+        });
+    </script>
 </body>
 </html>
-
